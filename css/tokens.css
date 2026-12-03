@@ -1,0 +1,425 @@
+/*
+ * DevNet Quest design tokens. Three layers: primitive -> semantic -> component.
+ * This is the ONLY file allowed to contain raw color values. Everything else uses var(--…).
+ * Mirror (documentation / tooling): design/tokens.json. Guide: design/DESIGN.md.
+ *
+ * Theme: dark ("NOC at night") is the default. Light ("lab daylight") applies when the OS prefers
+ * light and the user hasn't forced dark, or when <html data-theme="light">.
+ */
+
+/* ===================== 1. PRIMITIVES ===================== */
+:root {
+  /* navy: neutral ramp */
+  --navy-50: #f4f6fb;
+  --navy-100: #e6eaf4;
+  --navy-150: #d8deec;
+  --navy-200: #c3cbe0;
+  --navy-300: #8f9bbd;
+  --navy-400: #67759c;
+  --navy-500: #46557d;
+  --navy-600: #2d3a5c;
+  --navy-700: #1f2a45;
+  --navy-750: #19223a;
+  --navy-800: #141c31;
+  --navy-850: #0f1628;
+  --navy-900: #0b111f;
+  --navy-950: #070b15;
+
+  /* violet: brand */
+  --violet-200: #d4ceff;
+  --violet-300: #b3a8ff;
+  --violet-400: #9686ff;
+  --violet-500: #7c6cff;
+  --violet-600: #5f4fe0;
+  --violet-700: #4a3cc0;
+  --violet-800: #2c2470;
+  --violet-900: #1d1846;
+
+  /* cyan: info / links / freeze */
+  --cyan-300: #8be3ff;
+  --cyan-400: #4cc9f0;
+  --cyan-500: #1fb0d8;
+  --cyan-600: #0b7fa0;
+  --cyan-700: #086680;
+  --cyan-900: #0c2a3a;
+
+  /* green: success / online */
+  --green-300: #8eecc4;
+  --green-400: #3ddc97;
+  --green-500: #24c483;
+  --green-600: #0f7a50;
+  --green-700: #0d6f49;
+  --green-900: #0d2b20;
+
+  /* red: danger */
+  --red-300: #ff9cab;
+  --red-400: #ff5d73;
+  --red-500: #f0435c;
+  --red-600: #c92742;
+  --red-700: #a11d36;
+  --red-900: #33121d;
+
+  /* amber: XP / mastered */
+  --amber-300: #ffdc85;
+  --amber-400: #ffc53d;
+  --amber-500: #f5a524;
+  --amber-600: #a86400;
+  --amber-700: #8a5200;
+  --amber-900: #33260b;
+
+  /* orange: streak / fire */
+  --orange-300: #ffb08a;
+  --orange-400: #ff7a3d;
+  --orange-500: #f2601f;
+  --orange-600: #ad3e09;
+  --orange-700: #96370a;
+  --orange-900: #36190c;
+
+  /* pink: true/false */
+  --pink-300: #f9a8d8;
+  --pink-400: #f15bb5;
+  --pink-600: #b5267c;
+
+  --white: #ffffff;
+  --black: #000000;
+
+  /* space: 4px base */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* type */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, 'Roboto Mono', monospace;
+  --fs-2xs: 0.7rem;
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.08rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.55rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 2.6rem;
+  --fw-regular: 450;
+  --fw-medium: 550;
+  --fw-bold: 700;
+  --fw-heavy: 850;
+  --lh-tight: 1.15;
+  --lh-body: 1.5;
+  --tracking-caps: 0.09em;
+
+  /* radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* motion (sound cues in js/fx.js are timed to match these) */
+  --dur-instant: 80ms;
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 480ms;
+  --dur-slower: 900ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.2, 1.6, 0.4, 1);
+  --ease-sheet: cubic-bezier(0.2, 0.9, 0.3, 1.1);
+
+  /* layers */
+  --z-sheet: 5;
+  --z-hud: 10;
+  --z-toast: 20;
+  --z-confetti: 30;
+
+  /* tap target */
+  --tap-min: 48px;
+}
+
+/* ===================== 2. SEMANTIC (dark default) ===================== */
+:root {
+  color-scheme: dark;
+
+  --surface-0: var(--navy-950);
+  --surface-1: var(--navy-850);
+  --surface-2: var(--navy-800);
+  --surface-3: var(--navy-700);
+  --surface-sunken: var(--navy-900);
+  --surface-raised: var(--navy-750);
+  --border: var(--navy-600);
+  --border-subtle: var(--navy-700);
+  --border-strong: var(--navy-500);
+
+  --text: var(--navy-50);
+  --text-muted: var(--navy-300);
+  --text-faint: var(--navy-400);
+  --text-inverse: var(--navy-950);
+  --text-on-brand: var(--white);
+  --brand-solid: var(--violet-600);
+
+  --brand: var(--violet-500);
+  --brand-hi: var(--violet-400);
+  --brand-lo: var(--violet-700);
+  --brand-bg: var(--violet-900);
+  --brand-fg: var(--violet-300);
+
+  --info: var(--cyan-400);
+  --info-bg: var(--cyan-900);
+  --success: var(--green-400);
+  --success-hi: var(--green-300);
+  --success-bg: var(--green-900);
+  --danger: var(--red-400);
+  --danger-hi: var(--red-300);
+  --danger-bg: var(--red-900);
+  --warning: var(--amber-400);
+  --warning-bg: var(--amber-900);
+  --streak: var(--orange-400);
+  --streak-bg: var(--orange-900);
+  --xp: var(--amber-400);
+  --freeze: var(--cyan-400);
+  --freeze-bg: var(--cyan-900);
+  --tf: var(--pink-400);
+
+  /* mastery states, narrated as zone states */
+  --state-offline: var(--navy-600);
+  --state-booting: var(--orange-400);
+  --state-online: var(--green-400);
+  --state-hardened: var(--amber-400);
+
+  /* combo stages: the progress bar shifts color as the run grows */
+  --combo-0: var(--green-400);
+  --combo-1: var(--cyan-400);
+  --combo-2: var(--violet-400);
+  --combo-3: var(--amber-400);
+  --combo-4: var(--orange-400);
+
+  --focus-ring: var(--cyan-300);
+  --shadow-color: var(--black);
+  --shadow-1: 0 1px 2px color-mix(in srgb, var(--shadow-color) 40%, transparent);
+  --shadow-2: 0 10px 30px -18px color-mix(in srgb, var(--shadow-color) 90%, transparent);
+  --shadow-3: 0 24px 60px -24px color-mix(in srgb, var(--shadow-color) 95%, transparent);
+  --glow-strength: 1;
+  --glow-brand: 0 0 0 1px color-mix(in srgb, var(--brand) 60%, transparent), 0 8px 28px -6px color-mix(in srgb, var(--brand) 70%, transparent);
+  --glow-success: 0 0 22px -4px color-mix(in srgb, var(--success) 75%, transparent);
+  --glow-streak: 0 0 26px -2px color-mix(in srgb, var(--streak) 70%, transparent);
+  --glow-xp: 0 0 22px -4px color-mix(in srgb, var(--xp) 70%, transparent);
+
+  /* backdrop: a faint network grid */
+  --backdrop-base: var(--navy-950);
+  --backdrop-glow: color-mix(in srgb, var(--violet-800) 70%, transparent);
+  --backdrop-grid: color-mix(in srgb, var(--navy-500) 22%, transparent);
+  --scrim: color-mix(in srgb, var(--navy-950) 70%, transparent);
+
+  --confetti-1: var(--orange-400);
+  --confetti-2: var(--amber-400);
+  --confetti-3: var(--green-400);
+  --confetti-4: var(--cyan-400);
+  --confetti-5: var(--violet-400);
+  --confetti-6: var(--pink-400);
+}
+
+/* Light theme: shared by the OS preference and the explicit setting. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --surface-0: var(--navy-50);
+    --surface-1: var(--white);
+    --surface-2: var(--navy-100);
+    --surface-3: var(--navy-150);
+    --surface-sunken: var(--navy-100);
+    --surface-raised: var(--white);
+    --border: var(--navy-200);
+    --border-subtle: var(--navy-150);
+    --border-strong: var(--navy-300);
+    --text: var(--navy-900);
+    --text-muted: var(--navy-500);
+    --text-faint: var(--navy-400);
+    --text-inverse: var(--white);
+    --brand: var(--violet-600);
+    --brand-hi: var(--violet-500);
+    --brand-lo: var(--violet-700);
+    --brand-bg: var(--violet-200);
+    --brand-fg: var(--violet-700);
+    --info: var(--cyan-700);
+    --info-bg: color-mix(in srgb, var(--cyan-300) 30%, var(--white));
+    --success: var(--green-700);
+    --success-hi: var(--green-600);
+    --success-bg: color-mix(in srgb, var(--green-300) 30%, var(--white));
+    --danger: var(--red-600);
+    --danger-hi: var(--red-700);
+    --danger-bg: color-mix(in srgb, var(--red-300) 25%, var(--white));
+    --warning: var(--amber-700);
+    --warning-bg: color-mix(in srgb, var(--amber-300) 35%, var(--white));
+    --streak: var(--orange-600);
+    --streak-bg: color-mix(in srgb, var(--orange-300) 30%, var(--white));
+    --xp: var(--amber-700);
+    --freeze: var(--cyan-700);
+    --freeze-bg: color-mix(in srgb, var(--cyan-300) 30%, var(--white));
+    --tf: var(--pink-600);
+    --state-offline: var(--navy-200);
+    --state-booting: var(--orange-500);
+    --state-online: var(--green-500);
+    --state-hardened: var(--amber-500);
+    --combo-0: var(--green-500);
+    --combo-1: var(--cyan-500);
+    --combo-2: var(--violet-500);
+    --combo-3: var(--amber-500);
+    --combo-4: var(--orange-500);
+    --focus-ring: var(--cyan-600);
+    --shadow-color: var(--navy-500);
+    --glow-strength: 0;
+    --glow-brand: 0 6px 18px -8px color-mix(in srgb, var(--brand) 60%, transparent);
+    --glow-success: none;
+    --glow-streak: none;
+    --glow-xp: none;
+    --backdrop-base: var(--navy-50);
+    --backdrop-glow: color-mix(in srgb, var(--violet-200) 60%, transparent);
+    --backdrop-grid: color-mix(in srgb, var(--navy-300) 18%, transparent);
+    --scrim: color-mix(in srgb, var(--navy-900) 35%, transparent);
+  }
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --surface-0: var(--navy-50);
+  --surface-1: var(--white);
+  --surface-2: var(--navy-100);
+  --surface-3: var(--navy-150);
+  --surface-sunken: var(--navy-100);
+  --surface-raised: var(--white);
+  --border: var(--navy-200);
+  --border-subtle: var(--navy-150);
+  --border-strong: var(--navy-300);
+  --text: var(--navy-900);
+  --text-muted: var(--navy-500);
+  --text-faint: var(--navy-400);
+  --text-inverse: var(--white);
+  --brand: var(--violet-600);
+  --brand-hi: var(--violet-500);
+  --brand-lo: var(--violet-700);
+  --brand-bg: var(--violet-200);
+  --brand-fg: var(--violet-700);
+  --info: var(--cyan-700);
+  --info-bg: color-mix(in srgb, var(--cyan-300) 30%, var(--white));
+  --success: var(--green-700);
+  --success-hi: var(--green-600);
+  --success-bg: color-mix(in srgb, var(--green-300) 30%, var(--white));
+  --danger: var(--red-600);
+  --danger-hi: var(--red-700);
+  --danger-bg: color-mix(in srgb, var(--red-300) 25%, var(--white));
+  --warning: var(--amber-700);
+  --warning-bg: color-mix(in srgb, var(--amber-300) 35%, var(--white));
+  --streak: var(--orange-600);
+  --streak-bg: color-mix(in srgb, var(--orange-300) 30%, var(--white));
+  --xp: var(--amber-700);
+  --freeze: var(--cyan-700);
+  --freeze-bg: color-mix(in srgb, var(--cyan-300) 30%, var(--white));
+  --tf: var(--pink-600);
+  --state-offline: var(--navy-200);
+  --state-booting: var(--orange-500);
+  --state-online: var(--green-500);
+  --state-hardened: var(--amber-500);
+  --combo-0: var(--green-500);
+  --combo-1: var(--cyan-500);
+  --combo-2: var(--violet-500);
+  --combo-3: var(--amber-500);
+  --combo-4: var(--orange-500);
+  --focus-ring: var(--cyan-600);
+  --shadow-color: var(--navy-500);
+  --glow-strength: 0;
+  --glow-brand: 0 6px 18px -8px color-mix(in srgb, var(--brand) 60%, transparent);
+  --glow-success: none;
+  --glow-streak: none;
+  --glow-xp: none;
+  --backdrop-base: var(--navy-50);
+  --backdrop-glow: color-mix(in srgb, var(--violet-200) 60%, transparent);
+  --backdrop-grid: color-mix(in srgb, var(--navy-300) 18%, transparent);
+  --scrim: color-mix(in srgb, var(--navy-900) 35%, transparent);
+}
+
+/* ===================== 3. COMPONENT ===================== */
+:root {
+  /* page */
+  --page-max: 680px;
+  --page-pad-x: var(--space-4);
+
+  /* card */
+  --card-bg: var(--surface-1);
+  --card-border: var(--border-subtle);
+  --card-radius: var(--radius-lg);
+  --card-pad: var(--space-4);
+  --card-shadow: var(--shadow-2);
+  --hero-bg: linear-gradient(180deg, color-mix(in srgb, var(--brand) 12%, var(--surface-1)), var(--surface-1) 70%);
+  --hero-border: color-mix(in srgb, var(--brand) 35%, var(--border));
+
+  /* buttons */
+  --btn-radius: var(--radius-md);
+  --btn-pad-y: var(--space-3);
+  --btn-pad-x: var(--space-4);
+  --btn-depth: 3px;
+  --btn-primary-bg: linear-gradient(180deg, var(--violet-600), var(--violet-700));
+  --btn-primary-bg-hover: linear-gradient(180deg, color-mix(in srgb, var(--violet-600) 88%, var(--white)), var(--violet-600));
+  --btn-primary-fg: var(--text-on-brand);
+  --btn-primary-edge: var(--brand-lo);
+  --btn-primary-shadow: var(--glow-brand);
+  --btn-secondary-bg: var(--surface-2);
+  --btn-secondary-bg-hover: var(--surface-3);
+  --btn-secondary-fg: var(--text);
+  --btn-secondary-edge: var(--border);
+  --btn-ghost-fg: var(--info);
+  --btn-danger-fg: var(--danger);
+  --btn-disabled-opacity: 0.45;
+
+  /* chips (HUD) */
+  --chip-bg: var(--surface-2);
+  --chip-border: var(--border-subtle);
+  --chip-radius: var(--radius-pill);
+  --chip-font: var(--font-mono);
+
+  /* answer options */
+  --opt-bg: var(--surface-2);
+  --opt-border: var(--border);
+  --opt-bg-hover: var(--surface-3);
+  --opt-border-hover: var(--brand);
+  --opt-bg-selected: color-mix(in srgb, var(--brand) 22%, var(--surface-2));
+  --opt-border-selected: var(--brand);
+  --opt-bg-right: var(--success-bg);
+  --opt-border-right: var(--success);
+  --opt-bg-wrong: var(--danger-bg);
+  --opt-border-wrong: var(--danger);
+  --opt-radius: var(--radius-md);
+  --opt-min-h: var(--tap-min);
+
+  /* feedback sheet */
+  --sheet-bg: var(--surface-1);
+  --sheet-border: var(--border);
+  --sheet-ok-bg: color-mix(in srgb, var(--success) 14%, var(--surface-1));
+  --sheet-no-bg: color-mix(in srgb, var(--danger) 14%, var(--surface-1));
+  --sheet-warn-bg: color-mix(in srgb, var(--warning) 14%, var(--surface-1));
+
+  /* toast */
+  --toast-bg: var(--surface-raised);
+  --toast-border: var(--border);
+
+  /* progress + ring */
+  --pbar-track: var(--surface-sunken);
+  --pbar-h: 12px;
+  --ring-track: var(--surface-sunken);
+  --ring-fill: var(--streak);
+
+  /* network map */
+  --node-core: var(--brand);
+  --node-link: var(--border);
+  --node-link-live: var(--success);
+  --node-label: var(--text-muted);
+
+  /* code exhibit */
+  --code-bg: var(--surface-sunken);
+  --code-fg: var(--text);
+}
