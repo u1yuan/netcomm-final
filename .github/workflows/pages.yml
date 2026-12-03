@@ -1,0 +1,64 @@
+# Tests the app, then publishes ONLY the runtime files (index.html, css/, js/, data/) to GitHub Pages.
+# No build step: the deployed files are byte-for-byte the ones you open from file://.
+name: Deploy to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22 # ui-smoke.js needs the global WebSocket (Node 22+)
+      - name: Logic tests
+        run: node tools/test-logic.js
+      - name: UI smoke test (headless Chrome, must have 0 console errors)
+        env:
+          CI: 'true'
+        run: node tools/ui-smoke.js "$(which google-chrome)" "$RUNNER_TEMP/shots"
+      - name: Upload screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-smoke-screenshots
+          path: ${{ runner.temp }}/shots
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Stage runtime files
+        run: |
+          mkdir _site
+          cp -r index.html css js data _site/
+      - name: Check staged site (paths, case, answer images)
+        run: node tools/check-site.js _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

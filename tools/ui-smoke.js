@@ -1,15 +1,21 @@
 // Headless UI smoke test over the Chrome DevTools Protocol (no npm packages needed).
-// Usage: node tools/ui-smoke.js <chrome.exe> <outDir>
+// Usage: node tools/ui-smoke.js <chrome.exe> <outDir> [appUrl]
+//   appUrl defaults to the local index.html (file://); pass the GitHub Pages URL to smoke-test the live site.
+//   Needs Node 22+ (global WebSocket). With CI set, Chrome runs with --no-sandbox (GitHub's Ubuntu runner blocks its sandbox).
 const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const { pathToFileURL } = require('url');
 
-const [, , chromePath, outDir] = process.argv;
-const appUrl = 'file:///' + path.join(__dirname, '..', 'index.html').replace(/\\/g, '/');
+const [, , chromePath, outDir, urlArg] = process.argv;
+const appUrl = urlArg || pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+fs.mkdirSync(outDir, { recursive: true });
 const port = 9333;
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'dq-prof-'));
-const chrome = spawn(chromePath, ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + profile, '--window-size=420,900', '--autoplay-policy=no-user-gesture-required', 'about:blank'], { stdio: 'ignore' });
+const chromeArgs = ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + profile, '--window-size=420,900', '--autoplay-policy=no-user-gesture-required'];
+if (process.env.CI) chromeArgs.push('--no-sandbox');
+const chrome = spawn(chromePath, [...chromeArgs, 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Runs in the page: find the bank question on screen. Same-stem variants exist in the bank, so prefer

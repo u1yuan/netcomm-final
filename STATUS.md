@@ -79,7 +79,8 @@ Open `index.html`. All progress is stored in localStorage under the key `devnetQ
 | `css/tokens.css` | **Design tokens**, the only file with raw colors. Three layers (primitive → semantic → component). Dark is the default; light comes from the OS or from `settings.theme`, applied before paint in `index.html`. Mirror: `design/tokens.json` (`node tools/build_tokens_json.js`). Guide: `design/DESIGN.md`. |
 | `css/app.css` | Mobile-first styles built only on tokens. Legacy variable aliases (`--bg`, `--accent`, …) at the top keep `css/map.css` working. |
 | `tools/test-logic.js` | `node tools/test-logic.js` runs 24 logic tests (6 for the Quest Map, 1 for the theme/audio settings defaults, 1 for loading old saves without hearts, 1 for the hit pitch run). All pass. |
-| `tools/ui-smoke.js` | `node tools/ui-smoke.js "C:/Program Files/Google/Chrome/Application/chrome.exe" <outDir>` drives headless Chrome over CDP and saves screenshots. The last run passed with 0 console errors and covered MCQ, T/F, multi, match, recall, summary, streak screen, reminder ask, a no-hearts-UI check and class-board import, plus the Quest Map: map, locked-node toast, level sheet, a full level through the UI (3★ result, Next level), quitting into a failed result, and Grand Final unlock and start. It also covers the design pass: dark and light screenshots (`20-home-dark`, `21-home-light`), a forced theme, a network-map zone tap, a reduced-motion check, offline-rendered audio peaks for every cue (including `hit` at combo 1–30, a fast hit, and hit + milestone; it also measures the rendered pitch of `hit(1..18)` and fails unless it climbs a major scale for 2 octaves then holds) and BGM mood at 600 % (must be ≤ 1.0), and hover throttling. |
+| `tools/ui-smoke.js` | `node tools/ui-smoke.js "C:/Program Files/Google/Chrome/Application/chrome.exe" <outDir> [appUrl]` (Node 22+; `appUrl` defaults to the local file, pass the Pages URL to test the live site) drives headless Chrome over CDP and saves screenshots. The last run passed with 0 console errors and covered MCQ, T/F, multi, match, recall, summary, streak screen, reminder ask, a no-hearts-UI check and class-board import, plus the Quest Map: map, locked-node toast, level sheet, a full level through the UI (3★ result, Next level), quitting into a failed result, and Grand Final unlock and start. It also covers the design pass: dark and light screenshots (`20-home-dark`, `21-home-light`), a forced theme, a network-map zone tap, a reduced-motion check, offline-rendered audio peaks for every cue (including `hit` at combo 1–30, a fast hit, and hit + milestone; it also measures the rendered pitch of `hit(1..18)` and fails unless it climbs a major scale for 2 octaves then holds) and BGM mood at 600 % (must be ≤ 1.0), and hover throttling. |
+| `tools/check-site.js` | `node tools/check-site.js <siteDir>`: pre-deploy check of the staged Pages site (exact-case refs, answer images, no root-absolute paths). Runs in CI. |
 
 ## Decisions and reasons
 - **No lives in any mode (user decision, 2026-12-03).** Hearts, heart regen, the out-of-hearts screen and the recovery round were removed. A miss only resets the combo; relearn steps still bring the card back.
@@ -101,6 +102,17 @@ Open `index.html`. All progress is stored in localStorage under the key `devnetQ
   - About 15 questions per level.
   - The final level is a **sampled Grand Final**, not a 665-question marathon.
 
+## Deployment (GitHub Pages, set up 2026-12-03)
+- Live at **https://u1yuan.github.io/netcomm-final/**. The repo is `u1yuan/netcomm-final` (public); its root is this `devnet-quest/` folder.
+- `.github/workflows/pages.yml` runs on every push to `main` (or manually):
+  - The **test** job runs `node tools/test-logic.js` and `node tools/ui-smoke.js` (headless Chrome on Ubuntu, Node 22, `CI=true` → `--no-sandbox`). Screenshots are uploaded if it fails.
+  - The **deploy** job runs only if tests pass. It stages **only** `index.html css js data` into `_site/`, runs `node tools/check-site.js _site`, and publishes with `actions/deploy-pages`. It has no build step, so the served files are the same ones you open from `file://`.
+- `tools/check-site.js <siteDir>` checks that every `index.html` ref and every bank `answerImg` exists with **exact case** (Pages is case-sensitive, Windows isn't), and that no root-absolute (`/...`) asset paths appear.
+- To smoke-test the live site: `node tools/ui-smoke.js <chrome> <outDir> https://u1yuan.github.io/netcomm-final/`.
+- Pages settings: Source = **GitHub Actions** (Settings → Pages).
+- **Local-only, not in git** (`.gitignore`; removed from history before the repo went public): `research/` and `tools/source/online-reviewer.html`. A bank rebuild needs that local snapshot. If it's lost, re-download the online reviewer (see "Question bank").
+- localStorage is per origin, so progress made from `file://` doesn't appear on the site (and vice versa). Use Settings → Export / Import to move it. The key `devnetQuest.v1` is unchanged.
+
 ## Research sources (if more Gizmo detail is needed)
 - Gizmo web app: `https://app.gizmo.ai/` is an Expo/React Native Web build. The entry bundle `/_expo/static/js/web/entry-<hash>.js` links about 235 chunks; the list of chunks analyzed is in `research/gizmo-bundle-chunklist.txt`. The most useful chunks were:
   - `quiz-engine-runtime-*` (SM-2 and session engine)
@@ -114,7 +126,6 @@ Open `index.html`. All progress is stored in localStorage under the key `devnetQ
 2. ✅ Resolved 2026-12-03: the Evil Twin bank is included, and the class board keeps the share codes (no backend).
 3. Optional polish:
    - PWA (manifest + service worker) for offline use and real push reminders;
-   - a GitHub Pages deploy;
    - explanations for worksheet-only questions (they have none);
    - manual check of sounds on a real device (headless tests can't hear audio).
    - listen to the new hover/click cues, the 600 % default and the BGM moods on a real device and tune `SFX_BASE` / `MUSIC_BASE` in `js/fx.js` if needed.
