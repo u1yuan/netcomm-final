@@ -6,7 +6,7 @@
  * Modes:
  *   learn    - due reviews first, then new cards. Wrong answers
  *              come back later in the same session (T/F check, then the full question).
- *   exam     - fixed set, one attempt each, scored at the end.
+ *   exam     - every question in the selected topics, shuffled, one attempt each, scored at the end.
  *   level    - Quest Map arcade level: XP and combo only, no SM-2.
  */
 (function (DQ) {
@@ -131,7 +131,7 @@
       }
       ids = shuffle(ids);
     } else if (mode === 'exam') {
-      ids = shuffle(qs).slice(0, (opts && opts.count) || 30).map((q) => q.id);
+      ids = shuffle(qs).slice(0, (opts && opts.count) || qs.length).map((q) => q.id);
     } else if (mode === 'level') {
       ids = shuffle(qs.map((q) => q.id));
     }

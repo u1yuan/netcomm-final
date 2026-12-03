@@ -105,7 +105,7 @@
       </button>
       ${questMapButtonHtml()}
       <div class="row2">
-        <button class="btn ghost" id="exam"><span>${I('exam')} Exam simulation</span><small>30 questions · scored at the end</small></button>
+        <button class="btn ghost" id="exam"><span>${I('exam')} Exam simulation</span><small>All ${pool.length} question${pool.length === 1 ? '' : 's'} · scored at the end</small></button>
         <button class="btn ghost" id="decks"><span>${I('filter')} Choose topics</span><small>${esc(filterLabel())}</small></button>
       </div>
       <div class="divider eyebrow">Progress</div>

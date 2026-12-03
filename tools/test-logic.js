@@ -240,6 +240,19 @@ t('exam mode: every card graded once', () => {
   assert.strictEqual(S.items.length, 10);
 });
 
+t('exam mode: covers every question in the selected topics', () => {
+  game.reset();
+  game.load();
+  game.P.settings.mods = [1];
+  const pool = session.pool(game.P.settings);
+  const S = session.create('exam');
+  assert.ok(pool.length > 30, 'module 1 pool should exceed the old 30 cap: ' + pool.length);
+  assert.strictEqual(S.items.length, pool.length);
+  assert.strictEqual(new Set(S.items.map((i) => i.id)).size, pool.length);
+  game.P.settings.mods = [];
+  assert.strictEqual(session.create('exam').items.length, session.pool(game.P.settings).length);
+});
+
 t('match with repeated left labels accepts either assignment', () => {
   const q = session.question('o246');
   const same = q.pairs.map((p, i) => i).filter((i) => q.pairs[i].left === q.pairs[0].left);
